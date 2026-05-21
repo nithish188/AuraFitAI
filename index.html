@@ -351,6 +351,36 @@
                     </div>
 
 
+                    <!-- AI MEAL PLANNER & NUTRITION GUIDE -->
+                    <div class="glass-panel nutrition-planner-card">
+                        <div class="panel-header-btn">
+                            <h3 class="panel-subtitle">
+                                <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7f00ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                AI Nutrition & Custom Menu
+                            </h3>
+                            <button id="regenerate-diet-btn" class="text-link-btn flex-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M23 4v6h-6M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                                Swap Meals
+                            </button>
+                        </div>
+                        
+                        <div class="nutrition-menu-list" id="diet-menu-wrapper">
+                            <!-- Meals loaded dynamically -->
+                        </div>
+
+                        <!-- Grocery Checklist Drawer -->
+                        <div class="grocery-drawer">
+                            <div class="grocery-header" id="grocery-header-toggle">
+                                <span class="grocery-title">📦 Smart AI Grocery List</span>
+                                <span class="grocery-chevron" id="grocery-chevron-icon">▲</span>
+                            </div>
+                            <div class="grocery-content hide" id="grocery-content-box">
+                                <ul class="grocery-checklist" id="grocery-list-items">
+                                    <!-- Loaded dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
                 </div> <!-- END LEFT PANEL -->
 
@@ -448,37 +478,6 @@
                                         </button>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- AI MEAL PLANNER & NUTRITION GUIDE -->
-                    <div class="glass-panel nutrition-planner-card">
-                        <div class="panel-header-btn">
-                            <h3 class="panel-subtitle">
-                                <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7f00ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                                AI Nutrition & Custom Menu
-                            </h3>
-                            <button id="regenerate-diet-btn" class="text-link-btn flex-btn">
-                                <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M23 4v6h-6M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-                                Swap Meals
-                            </button>
-                        </div>
-                        
-                        <div class="nutrition-menu-list" id="diet-menu-wrapper">
-                            <!-- Meals loaded dynamically -->
-                        </div>
-
-                        <!-- Grocery Checklist Drawer -->
-                        <div class="grocery-drawer">
-                            <div class="grocery-header" id="grocery-header-toggle">
-                                <span class="grocery-title">📦 Smart AI Grocery List</span>
-                                <span class="grocery-chevron" id="grocery-chevron-icon">▲</span>
-                            </div>
-                            <div class="grocery-content hide" id="grocery-content-box">
-                                <ul class="grocery-checklist" id="grocery-list-items">
-                                    <!-- Loaded dynamically -->
-                                </ul>
                             </div>
                         </div>
                     </div>
