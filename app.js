@@ -6,7 +6,7 @@
  */
 
 // Sound state management
-let soundMuted = false;
+let soundMuted = true;
 
 // Global Fitness Profile Data object
 let fitnessData = {
@@ -344,21 +344,6 @@ function setupEventListeners() {
         playSynthSound('click');
     });
 
-    // Sound toggle
-    const soundBtn = document.getElementById("sound-toggle");
-    const soundOn = document.getElementById("sound-on-icon");
-    const soundOff = document.getElementById("sound-off-icon");
-    soundBtn.addEventListener("click", () => {
-        soundMuted = !soundMuted;
-        if (soundMuted) {
-            soundOn.classList.add("hide");
-            soundOff.classList.remove("hide");
-        } else {
-            soundOn.classList.remove("hide");
-            soundOff.classList.add("hide");
-            playSynthSound('click');
-        }
-    });
 
     // Metric / Imperial unit selectors
     document.getElementById("unit-metric").addEventListener("change", () => {
