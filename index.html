@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFit AI - Personal Glassmorphic Fitness Companion</title>
+    <meta name="description" content="Elevate your health journey with AuraFit AI. A premium personal fitness AI dashboard featuring custom workout routines, calorie tracking, water logger, and an interactive AI Coach chat interface.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+        <div class="glow-3"></div>
+    </div>
+
+    <!-- Main Navigation / Header -->
+    <header class="app-header">
+        <div class="header-logo" id="logo-button">
+            <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 2L2 9L16 16L30 9L16 2Z" fill="url(#logo-grad-1)"/>
+                <path d="M2 23L16 30L30 23" stroke="url(#logo-grad-2)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M2 16L16 23L30 16" stroke="url(#logo-grad-3)" stroke-width="3" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="logo-grad-1" x1="2" y1="9" x2="30" y2="9" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00f2fe"/>
+                        <stop offset="1" stop-color="#4facfe"/>
+                    </linearGradient>
+                    <linearGradient id="logo-grad-2" x1="2" y1="26.5" x2="30" y2="26.5" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#7f00ff"/>
+                        <stop offset="1" stop-color="#ff007f"/>
+                    </linearGradient>
+                    <linearGradient id="logo-grad-3" x1="2" y1="19.5" x2="30" y2="19.5" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00f2fe"/>
+                        <stop offset="1" stop-color="#7f00ff"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="logo-text">Aura<span class="highlight">Fit</span> <span class="ai-badge">AI</span></span>
+        </div>
+        <nav class="header-nav">
+            <span id="connection-status" class="status-indicator online">System Synchronized</span>
+            <button id="reset-profile-btn" class="secondary-btn flex-btn hide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                Edit Profile
+            </button>
+            <button id="clear-all-data-btn" class="secondary-btn flex-btn hide" style="color: var(--color-coral); border-color: rgba(255, 65, 108, 0.25); background: rgba(255, 65, 108, 0.06);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                Clear Data
+            </button>
+            <button id="sound-toggle" class="sound-btn" aria-label="Toggle Sound Effects">
+                <svg id="sound-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                <svg id="sound-off-icon" class="hide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="app-container">
+        <!-- ONBOARDING SECTION -->
+        <section id="onboarding-view" class="onboarding-section active">
+            <div class="onboarding-grid">
+                <div class="onboarding-info">
+                    <div class="hero-tag">FUTURE OF ATHLETICS</div>
+                    <h1 class="hero-title">Meet Your Infinite <span class="gradient-text">Fitness Blueprint</span></h1>
+                    <p class="hero-desc">Enter your physical biometric data below. Our hyper-responsive AI model Aura will synthesize a fully tailored nutritional, aerobic, and strength training regimen suited for your body, limitations, and aspirations.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feat-icon-wrapper">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </div>
+                            <div class="feat-content">
+                                <h3>Bio-Algorithmic Accuracy</h3>
+                                <p>TDEE, BMI, and customized caloric breakdowns computed instantenously.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feat-icon-wrapper">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7f00ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <div class="feat-content">
+                                <h3>Interactive Goal Customizer</h3>
+                                <p>Workout schedules, custom visual timers, and daily macro progress rings.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feat-icon-wrapper">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff416c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            </div>
+                            <div class="feat-content">
+                                <h3>24/7 AI Coach Chat</h3>
+                                <p>Talk to Aura to swap meals, alter workout styles, or get form explanations instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="onboarding-card glass-panel animate-fade-in">
+                    <div class="card-glow"></div>
+                    <h2 class="form-title">Establish Your Profile</h2>
+                    <form id="onboarding-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-name">Your Full Name</label>
+                                <input type="text" id="user-name" name="name" placeholder="e.g. Alex Carter" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-age">Age (Years)</label>
+                                <input type="number" id="user-age" name="age" min="12" max="100" placeholder="e.g. 26" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-gender">Gender</label>
+                                <select id="user-gender" name="gender" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Non-binary / Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Units</label>
+                                <div class="toggle-group">
+                                    <label class="toggle-btn-label">
+                                        <input type="radio" name="units" value="metric" checked id="unit-metric">
+                                        <span>Metric (kg/cm)</span>
+                                    </label>
+                                    <label class="toggle-btn-label">
+                                        <input type="radio" name="units" value="imperial" id="unit-imperial">
+                                        <span>Imperial (lbs/in)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-weight" id="weight-label">Weight (kg)</label>
+                                <input type="number" step="0.1" id="user-weight" name="weight" placeholder="e.g. 75" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-height" id="height-label">Height (cm)</label>
+                                <input type="number" step="0.1" id="user-height" name="height" placeholder="e.g. 178" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="user-activity">Daily Activity Multiplier</label>
+                            <select id="user-activity" name="activity" required>
+                                <option value="" disabled selected>Select activity index</option>
+                                <option value="1.2">Sedentary (Office job, minimal movement)</option>
+                                <option value="1.375">Light Activity (Casual walks, light exercise 1-3 days/wk)</option>
+                                <option value="1.55">Moderate Activity (Dedicated exercise 3-5 days/wk)</option>
+                                <option value="1.725">Heavy Activity (Rigorous workouts 6-7 days/wk)</option>
+                                <option value="1.9">Elite Activity (Athletic training/physical labor twice daily)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-goal">Target Wellness Goal</label>
+                                <select id="user-goal" name="goal" required>
+                                    <option value="" disabled selected>Select Primary Goal</option>
+                                    <option value="fat_loss">Fat Loss & Definition</option>
+                                    <option value="muscle_gain">Hypertrophy & Strength (Build Muscle)</option>
+                                    <option value="endurance">Cardiovascular Endurance & Fit</option>
+                                    <option value="maintenance">Functional Strength & Health maintenance</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-diet">Dietary Blueprint Style</label>
+                                <select id="user-diet" name="diet" required>
+                                    <option value="balanced" selected>Standard Balanced Diet</option>
+                                    <option value="high_protein">High Protein / Clean Bulk</option>
+                                    <option value="vegetarian">Vegetarian Plant-Focused</option>
+                                    <option value="vegan">Vegan Strict Plant-Based</option>
+                                    <option value="keto">Keto-Friendly (Low Carb / High Fat)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-btn glow-btn-full" id="submit-profile-btn">
+                            Initialize AI Dashboard
+                            <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard-view" class="dashboard-section hide">
+            <!-- Grid Layout -->
+            <div class="dashboard-grid-layout">
+                
+                <!-- LEFT PANEL: STATS & PROGRESS TRACKERS -->
+                <div class="dashboard-col left-col">
+                    
+                    <!-- Welcome & Core Stats Summary Card -->
+                    <div class="glass-panel profile-summary-card">
+                        <div class="profile-header-wrapper">
+                            <div>
+                                <span class="profile-welcome">Welcome back,</span>
+                                <h2 class="profile-name" id="display-name">Alex Carter</h2>
+                            </div>
+                            <div class="avatar-glow-ring">
+                                <span id="display-avatar-initial">A</span>
+                            </div>
+                        </div>
+                        <div class="profile-meta-tags">
+                            <span class="meta-tag" id="display-goal-tag">Build Muscle</span>
+                            <span class="meta-tag" id="display-diet-tag">High Protein</span>
+                        </div>
+                        
+                        <div class="health-biometrics-grid">
+                            <div class="biometric-pill">
+                                <span class="bio-lbl">Weight</span>
+                                <span class="bio-val" id="display-weight">75.0 kg</span>
+                            </div>
+                            <div class="biometric-pill">
+                                <span class="bio-lbl">Height</span>
+                                <span class="bio-val" id="display-height">178.0 cm</span>
+                            </div>
+                            <div class="biometric-pill">
+                                <span class="bio-lbl">Age</span>
+                                <span class="bio-val" id="display-age">26 yrs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calorie Target & Macro Nutrient Progress Rings -->
+                    <div class="glass-panel calorie-macros-card">
+                        <h3 class="panel-subtitle">
+                            <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" stroke="#00f2fe" stroke-width="2" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            Daily Caloric Blueprint
+                        </h3>
+                        <div class="calories-split-container">
+                            <div class="calorie-progress-circle-wrapper">
+                                <svg class="progress-ring-svg" width="120" height="120">
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="52"></circle>
+                                    <circle class="progress-ring-bar" id="calorie-progress-bar" cx="60" cy="60" r="52"></circle>
+                                </svg>
+                                <div class="calorie-inner-text">
+                                    <span class="cal-number" id="current-logged-calories">0</span>
+                                    <span class="cal-lbl">of <span id="target-calories">2,450</span> kcal</span>
+                                </div>
+                            </div>
+                            
+                            <div class="calorie-quick-actions">
+                                <h4>Quick Log Calories</h4>
+                                <div class="quick-add-btns">
+                                    <button class="small-add-btn" data-kcal="150">+150</button>
+                                    <button class="small-add-btn" data-kcal="300">+300</button>
+                                    <button class="small-add-btn" data-kcal="500">+500</button>
+                                    <button class="small-reset-btn" id="reset-calories-btn">Reset</button>
+                                </div>
+                                <form id="calorie-custom-form" class="custom-inline-form">
+                                    <input type="number" id="custom-cal-input" placeholder="Add Custom kcal" min="1" max="5000">
+                                    <button type="submit" class="icon-submit-btn" aria-label="Add Calories">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Macro Bars -->
+                        <div class="macros-grid">
+                            <div class="macro-bar-group">
+                                <div class="macro-labels">
+                                    <span class="macro-name protein">Protein (g)</span>
+                                    <span class="macro-values"><span id="macro-p-logged">0</span> / <span id="macro-p-target">160</span>g</span>
+                                </div>
+                                <div class="macro-bar-outer"><div class="macro-bar-inner protein" id="bar-p" style="width: 0%"></div></div>
+                            </div>
+                            
+                            <div class="macro-bar-group">
+                                <div class="macro-labels">
+                                    <span class="macro-name carbs">Carbs (g)</span>
+                                    <span class="macro-values"><span id="macro-c-logged">0</span> / <span id="macro-c-target">240</span>g</span>
+                                </div>
+                                <div class="macro-bar-outer"><div class="macro-bar-inner carbs" id="bar-c" style="width: 0%"></div></div>
+                            </div>
+                            
+                            <div class="macro-bar-group">
+                                <div class="macro-labels">
+                                    <span class="macro-name fat">Fats (g)</span>
+                                    <span class="macro-values"><span id="macro-f-logged">0</span> / <span id="macro-f-target">70</span>g</span>
+                                </div>
+                                <div class="macro-bar-outer"><div class="macro-bar-inner fat" id="bar-f" style="width: 0%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BMI Gauge & Health Insights -->
+                    <div class="glass-panel bmi-insights-card">
+                        <h3 class="panel-subtitle">
+                            <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7f00ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            Body Mass Index & Insights
+                        </h3>
+                        <div class="bmi-gauge-wrapper">
+                            <div class="bmi-slider-track">
+                                <div class="bmi-marker" id="bmi-slider-marker" style="left: 50%;"></div>
+                                <div class="bmi-zones">
+                                    <span class="zone underweight">UW</span>
+                                    <span class="zone healthy">Healthy</span>
+                                    <span class="zone overweight">OW</span>
+                                    <span class="zone obese">Obese</span>
+                                </div>
+                            </div>
+                            <div class="bmi-numeric-display">
+                                <span class="bmi-title">Your BMI:</span>
+                                <span class="bmi-score" id="display-bmi-score">23.7</span>
+                                <span class="bmi-text-badge healthy-badge" id="display-bmi-badge">Healthy Range</span>
+                            </div>
+                        </div>
+                        <p class="health-insight-p" id="display-bmi-insight">Your weight is in the healthy range for your height. Let's build solid functional strength to elevate your metabolic ceiling.</p>
+                    </div>
+
+                    <!-- Water Intake Hydration Card -->
+                    <div class="glass-panel water-hydration-card">
+                        <h3 class="panel-subtitle">
+                            <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                            Water & Hydration Tracker
+                        </h3>
+                        <div class="water-widget-container">
+                            <div class="water-interactive-cup" id="water-cup-interactive">
+                                <div class="water-wave-element" id="water-wave-fill" style="height: 0%"></div>
+                                <div class="cup-percent" id="water-cup-percent">0%</div>
+                            </div>
+                            <div class="water-stats-panel">
+                                <div class="water-numeric-status">
+                                    <span class="liters-logged" id="water-logged-text">0.0 L</span>
+                                    <span class="liters-target">Target: <span id="water-target-text">3.0</span> L</span>
+                                </div>
+                                <div class="water-controls">
+                                    <button class="water-add-btn flex-btn" id="drink-small-btn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                        +250 ml
+                                    </button>
+                                    <button class="water-add-btn flex-btn" id="drink-large-btn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                        +500 ml
+                                    </button>
+                                    <button class="secondary-btn btn-sm" id="water-reset-btn">Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Log & Canvas Analytics -->
+                    <div class="glass-panel physical-progress-card">
+                        <h3 class="panel-subtitle">
+                            <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff416c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path></svg>
+                            Biometric History & Analytics
+                        </h3>
+                        <div class="log-weight-wrapper">
+                            <form id="weight-log-form" class="inline-weight-form">
+                                <label for="weight-log-val">Log Weight:</label>
+                                <div class="input-wrapper-inline">
+                                    <input type="number" step="0.1" id="weight-log-val" placeholder="e.g. 74.8" required>
+                                    <span class="unit-text-inline" id="weight-log-unit">kg</span>
+                                </div>
+                                <button type="submit" class="secondary-btn glow-btn-hover">Log</button>
+                            </form>
+                        </div>
+                        <div class="chart-canvas-wrapper">
+                            <canvas id="weight-trend-canvas" width="400" height="180"></canvas>
+                        </div>
+                    </div>
+
+                </div> <!-- END LEFT PANEL -->
+
+                <!-- RIGHT PANEL: AI COACH, WORKOUT GENERATOR, DIET GENERATOR -->
+                <div class="dashboard-col right-col">
+                    
+                    <!-- AURA AI COACH CONSOLE -->
+                    <div class="glass-panel coach-chat-card">
+                        <div class="coach-header">
+                            <div class="coach-avatar-wrapper">
+                                <div class="coach-pulse-ring"></div>
+                                <span class="coach-avatar">A</span>
+                            </div>
+                            <div>
+                                <h3 class="coach-name">Aura AI Coach</h3>
+                                <span class="coach-title">Sports Scientist & Elite Nutritionist</span>
+                            </div>
+                        </div>
+
+                        <!-- Chat message thread -->
+                        <div class="coach-chat-history" id="chat-history-box">
+                            <!-- Messages will be loaded here dynamically -->
+                            <div class="chat-message coach-message animate-slide-up">
+                                <div class="msg-content">
+                                    Hello, athlete! I am <strong>Aura</strong>. I have formulated your personal biometric report. What parts of our workout or meal program would you like to review or fine-tune today?
+                                </div>
+                                <span class="msg-timestamp">Just Now</span>
+                            </div>
+                        </div>
+
+                        <!-- Question Prompt Chips -->
+                        <div class="prompt-chips-wrapper">
+                            <button class="prompt-chip" data-question="Give me a high-protein recipe snack.">🍳 High-Protein Snack</button>
+                            <button class="prompt-chip" data-question="Make this a home workout with no equipment.">🏠 Home Gym Adapt</button>
+                            <button class="prompt-chip" data-question="How should I adjust my calories on rest days?">🛑 Rest Day Calories</button>
+                            <button class="prompt-chip" data-question="I feel too tired today, give me a recovery session.">💤 Active Recovery</button>
+                        </div>
+
+                        <!-- Message Input Panel -->
+                        <form id="coach-chat-input-form" class="chat-input-form">
+                            <input type="text" id="chat-user-message" placeholder="Ask Aura about nutrition, forms, or customizations..." required autocomplete="off">
+                            <button type="submit" class="chat-send-btn" aria-label="Send Message to Aura">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- AI WORKOUT SCHEDULE PLANNER -->
+                    <div class="glass-panel workout-schedule-card">
+                        <div class="panel-header-btn">
+                            <h3 class="panel-subtitle">
+                                <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" stroke="#00f2fe" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                                Tailored Training Routine
+                            </h3>
+                            <button id="regenerate-workouts-btn" class="text-link-btn flex-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M23 4v6h-6M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                                Regenerate
+                            </button>
+                        </div>
+
+                        <div class="workout-day-selector">
+                            <button class="day-tab-btn active" data-day="A">Workout Day A</button>
+                            <button class="day-tab-btn" data-day="B">Workout Day B</button>
+                            <button class="day-tab-btn" data-day="C">Workout Day C</button>
+                        </div>
+
+                        <div class="exercises-container" id="exercises-list-wrapper">
+                            <!-- Exercises loaded here dynamically -->
+                        </div>
+
+                        <!-- LIVE TIMERS & WORKOUT CONTROLS -->
+                        <div class="workout-active-timer-widget hide" id="workout-timer-box">
+                            <div class="timer-card-overlay"></div>
+                            <div class="timer-split">
+                                <div class="timer-visual-circle">
+                                    <svg class="timer-svg" width="90" height="90">
+                                        <circle class="timer-circle-bg" cx="45" cy="45" r="39"></circle>
+                                        <circle class="timer-circle-bar" id="active-timer-progress-ring" cx="45" cy="45" r="39"></circle>
+                                    </svg>
+                                    <div class="timer-inner-digits" id="timer-display-clock">00:45</div>
+                                </div>
+                                <div class="timer-info-controls">
+                                    <div class="timer-status-title" id="timer-status-header">Prepare: Warmup squats</div>
+                                    <div class="timer-status-sub" id="timer-status-subtitle">Set 1 of 3</div>
+                                    <div class="timer-control-buttons">
+                                        <button class="timer-control-btn active" id="timer-play-pause-btn" aria-label="Play/Pause Timer">
+                                            <svg id="timer-play-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                            <svg id="timer-pause-svg" class="hide" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                                        </button>
+                                        <button class="timer-control-btn" id="timer-skip-btn" aria-label="Skip to Next Segment">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+                                        </button>
+                                        <button class="timer-control-btn cancel-btn" id="timer-stop-btn" aria-label="Stop Timer">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16"></rect></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI MEAL PLANNER & NUTRITION GUIDE -->
+                    <div class="glass-panel nutrition-planner-card">
+                        <div class="panel-header-btn">
+                            <h3 class="panel-subtitle">
+                                <svg class="sub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7f00ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                AI Nutrition & Custom Menu
+                            </h3>
+                            <button id="regenerate-diet-btn" class="text-link-btn flex-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M23 4v6h-6M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                                Swap Meals
+                            </button>
+                        </div>
+                        
+                        <div class="nutrition-menu-list" id="diet-menu-wrapper">
+                            <!-- Meals loaded dynamically -->
+                        </div>
+
+                        <!-- Grocery Checklist Drawer -->
+                        <div class="grocery-drawer">
+                            <div class="grocery-header" id="grocery-header-toggle">
+                                <span class="grocery-title">📦 Smart AI Grocery List</span>
+                                <span class="grocery-chevron" id="grocery-chevron-icon">▲</span>
+                            </div>
+                            <div class="grocery-content hide" id="grocery-content-box">
+                                <ul class="grocery-checklist" id="grocery-list-items">
+                                    <!-- Loaded dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> <!-- END RIGHT PANEL -->
+
+            </div> <!-- END DASHBOARD GRID -->
+        </main>
+        
+        <footer class="app-footer-info">
+            <p>AuraFit AI © 2026. Empowered by Premium Adaptive Bio-Computing. Active state persistent in local sandboxed environment.</p>
+        </footer>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
