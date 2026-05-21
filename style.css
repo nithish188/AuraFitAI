@@ -1058,52 +1058,9 @@ select option {
     box-shadow: var(--shadow-cyan-glow);
 }
 
-/* 5. Physical Progress Log & Canvas */
-.inline-weight-form {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    background: rgba(0, 0, 0, 0.15);
-    padding: 10px 16px;
-    border-radius: var(--border-radius-md);
-}
-
-.inline-weight-form label {
-    font-size: 0.8rem;
-    flex-shrink: 0;
-}
-
-.input-wrapper-inline {
-    position: relative;
-    flex-grow: 1;
-}
-
-.input-wrapper-inline input {
-    width: 100%;
-    padding: 6px 36px 6px 12px;
-    height: 32px;
-    font-size: 0.85rem;
-}
-
-.unit-text-inline {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.75rem;
-    color: var(--color-gray-dark);
-}
-
 .btn-sm {
     padding: 6px 12px;
     font-size: 0.75rem;
-}
-
-.chart-canvas-wrapper {
-    position: relative;
-    width: 100%;
-    margin-top: 10px;
 }
 
 /* ==========================================

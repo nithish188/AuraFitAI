@@ -312,11 +312,6 @@ function toggleViews(showDashboard) {
         dashboard.classList.add("active");
         editBtn.classList.remove("hide");
         clearBtn.classList.remove("hide");
-        
-        // Render Canvas trend chart
-        setTimeout(() => {
-            drawProgressChart();
-        }, 100);
     } else {
         dashboard.classList.add("hide");
         dashboard.classList.remove("active");
@@ -511,48 +506,6 @@ function setupEventListeners() {
         updateDashboardMetrics();
     });
 
-    // Weight Logging form
-    document.getElementById("weight-log-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = document.getElementById("weight-log-val");
-        const wLog = parseFloat(input.value);
-        if (wLog > 0) {
-            playSynthSound('bell');
-            
-            // Adjust depending on current metric/imperial unit choice
-            let metricWeight = wLog;
-            if (fitnessData.units === "imperial") {
-                metricWeight = wLog * 0.453592;
-            }
-            
-            fitnessData.weight = Math.round(metricWeight * 10) / 10;
-            
-            const todayStr = new Date().toLocaleDateString().substring(0, 5);
-            
-            // Remove duplication for same day
-            fitnessData.weightHistory = fitnessData.weightHistory.filter(x => x.date !== todayStr);
-            fitnessData.weightHistory.push({ date: todayStr, val: wLog });
-            
-            // Keep limit to last 7 logs
-            if (fitnessData.weightHistory.length > 7) {
-                fitnessData.weightHistory.shift();
-            }
-            
-            saveProfileToStorage();
-            
-            // Update profile stats text
-            document.getElementById("display-weight").textContent = wLog.toFixed(1) + " " + (fitnessData.units === 'imperial' ? 'lbs' : 'kg');
-            
-            // Recalculate BMI, dashboard stats, canvas graphs
-            updateDashboardMetrics();
-            drawProgressChart();
-            
-            // Update prompt message in AI Coach chat
-            addCoachMessage(`Logged new weight: **${wLog} ${fitnessData.units === 'imperial' ? 'lbs' : 'kg'}**! BMI adjusted to **${calculateBMI().toFixed(1)}**. Keep logging consistently to map your trajectory.`);
-            
-            input.value = "";
-        }
-    });
 
     // AI Coach prompt chips
     document.querySelectorAll(".prompt-chip").forEach(chip => {
@@ -643,7 +596,6 @@ function updateDashboard() {
     document.getElementById("display-weight").textContent = dispW;
     document.getElementById("display-height").textContent = dispH;
     document.getElementById("display-age").textContent = fitnessData.age + " yrs";
-    document.getElementById("weight-log-unit").textContent = fitnessData.units === "imperial" ? "lbs" : "kg";
 
     // Set Targets for Calories, Macros, and Water
     const tCals = calculateTargetCalories();
@@ -1198,145 +1150,7 @@ function stopActiveTimer() {
     document.getElementById("workout-timer-box").classList.add("hide");
 }
 
-// Dynamic high-DPI Canvas progress graph
-function drawProgressChart() {
-    const canvas = document.getElementById('weight-trend-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    
-    // Handle High-DPI screens correctly to avoid text/line pixelation
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    
-    const w = rect.width;
-    const h = rect.height;
-    
-    ctx.clearRect(0, 0, w, h);
-    
-    const logs = fitnessData.weightHistory || [];
-    
-    if (logs.length === 0) {
-        ctx.fillStyle = '#64748b';
-        ctx.font = '12px Inter';
-        ctx.textAlign = 'center';
-        ctx.fillText('No history logged yet. Log your weight above!', w / 2, h / 2);
-        return;
-    }
-    
-    // Draw background guide grids
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-    ctx.lineWidth = 1;
-    for (let i = 1; i <= 3; i++) {
-        const gridY = (h * i) / 4;
-        ctx.beginPath();
-        ctx.moveTo(30, gridY);
-        ctx.lineTo(w - 20, gridY);
-        ctx.stroke();
-    }
-    
-    // Calculate bounding limits
-    const weights = logs.map(x => x.val);
-    const minW = Math.min(...weights) - 2;
-    const maxW = Math.max(...weights) + 2;
-    const range = maxW - minW || 1;
-    
-    const paddingLeft = 35;
-    const paddingRight = 20;
-    const paddingTop = 15;
-    const paddingBottom = 25;
-    
-    const chartW = w - paddingLeft - paddingRight;
-    const chartH = h - paddingTop - paddingBottom;
-    
-    // Map data elements to canvas coordinate pairs
-    const coordinates = logs.map((log, idx) => {
-        const xPos = paddingLeft + (idx / Math.max(1, logs.length - 1)) * chartW;
-        const yPos = h - paddingBottom - ((log.val - minW) / range) * chartH;
-        return { x: xPos, y: yPos, weight: log.val, date: log.date };
-    });
-    
-    // 1. Draw glowing gradient region beneath curve path
-    if (coordinates.length > 1) {
-        ctx.beginPath();
-        ctx.moveTo(coordinates[0].x, h - paddingBottom);
-        ctx.lineTo(coordinates[0].x, coordinates[0].y);
-        
-        // Cubic bezier curves
-        for (let i = 0; i < coordinates.length - 1; i++) {
-            const p0 = coordinates[i];
-            const p1 = coordinates[i + 1];
-            const cpX1 = p0.x + (p1.x - p0.x) / 2;
-            const cpY1 = p0.y;
-            const cpX2 = p0.x + (p1.x - p0.x) / 2;
-            const cpY2 = p1.y;
-            ctx.bezierCurveTo(cpX1, cpY1, cpX2, cpY2, p1.x, p1.y);
-        }
-        
-        ctx.lineTo(coordinates[coordinates.length - 1].x, h - paddingBottom);
-        ctx.closePath();
-        
-        const areaGrad = ctx.createLinearGradient(0, 0, 0, h);
-        areaGrad.addColorStop(0, 'rgba(0, 242, 254, 0.22)');
-        areaGrad.addColorStop(1, 'rgba(0, 242, 254, 0.0)');
-        ctx.fillStyle = areaGrad;
-        ctx.fill();
-    }
-    
-    // 2. Draw master trend curve line
-    if (coordinates.length > 1) {
-        ctx.beginPath();
-        ctx.moveTo(coordinates[0].x, coordinates[0].y);
-        
-        for (let i = 0; i < coordinates.length - 1; i++) {
-            const p0 = coordinates[i];
-            const p1 = coordinates[i + 1];
-            const cpX1 = p0.x + (p1.x - p0.x) / 2;
-            const cpY1 = p0.y;
-            const cpX2 = p0.x + (p1.x - p0.x) / 2;
-            const cpY2 = p1.y;
-            ctx.bezierCurveTo(cpX1, cpY1, cpX2, cpY2, p1.x, p1.y);
-        }
-        
-        ctx.strokeStyle = '#00f2fe';
-        ctx.lineWidth = 3;
-        ctx.shadowColor = 'rgba(0, 242, 254, 0.4)';
-        ctx.shadowBlur = 8;
-        ctx.stroke();
-        ctx.shadowBlur = 0; // Reset
-    } else if (coordinates.length === 1) {
-        // Single point
-        ctx.beginPath();
-        ctx.arc(coordinates[0].x, coordinates[0].y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#00f2fe';
-        ctx.fill();
-    }
-    
-    // 3. Draw coordinate markers and labels
-    coordinates.forEach((pt, idx) => {
-        // Active dot marker
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = '#7f00ff';
-        ctx.lineWidth = 2;
-        ctx.fill();
-        ctx.stroke();
-        
-        // Date labels (bottom axis)
-        ctx.fillStyle = '#64748b';
-        ctx.font = '8px Inter';
-        ctx.textAlign = 'center';
-        ctx.fillText(pt.date, pt.x, h - 8);
-        
-        // Weight value labels (floating over nodes)
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = 'bold 9px Outfit';
-        ctx.fillText(pt.weight + (fitnessData.units === 'imperial' ? ' lb' : ' kg'), pt.x, pt.y - 10);
-    });
-}
+
 
 // Adaptive local Heuristics AI Coach Chat Engine
 function submitUserQuestion(q) {
